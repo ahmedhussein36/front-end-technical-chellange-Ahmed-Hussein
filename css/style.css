@@ -1,0 +1,503 @@
+/**
+ * Pidima Chat Application - Stylesheet
+ * 
+ * This stylesheet provides complete visual styling for the chat application
+ * with support for light/dark theme switching via CSS custom properties.
+ * 
+ * Sections:
+ * 1. Design Tokens & Theme Variables
+ * 2. Global Reset & Base Styles
+ * 3. Chat Container & Layout
+ * 4. Header & Profile
+ * 5. Avatars
+ * 6. Message Area
+ * 7. Message Styles
+ * 8. Animations
+ * 9. Typing Indicator
+ * 10. Input Area & Send Button
+ * 11. Theme Toggle Switch
+ * 12. Decorative Gradients
+ * 13. Scrollbar Styling
+ * 14. Responsive Design
+ */
+
+/* ============================================================================
+   1. DESIGN TOKENS & THEME VARIABLES
+============================================================================ */
+
+:root {
+  --primary: rgb(0, 161, 78);
+  --secondary: rgb(196, 196, 196);
+  --accent: #f8f8f8;
+  --black: #000;
+  --white: #ffffff;
+  --bg-light: #f3f5f3;
+  --bg-dark: #303030;
+  --text-light: #555555;
+  --text-dark: #dddddd;
+  --message-bg-light: #3dbb80;
+  --message-bg-dark: #006938;
+  --bubble-bot: var(--accent);
+  --chat-input-area-bg: #f0f0f0;
+  --btn-hover-bg: rgb(0, 187, 90);
+  --border: 1.5px solid #acacac;
+  --active-input-border: linear-gradient(90deg, #1b7f87, #00a851);
+}
+
+/* Light theme (default) */
+[data-theme="light"] {
+  --bg: #f3f5f3;
+  --chat-bg: var(--white);
+  --text-color: #555555;
+  --bubble-user: var(--message-bg-light);
+  --bubble-bot: #f8f8f8;
+  --input-bg: #f0f0f0;
+  --input-text: #555555;
+  --header-bg: var(--primary);
+  --header-text: var(--white);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --bg: #1a1a1a;
+  --chat-bg: #202020;
+  --text-color: #e9e9e9;
+  --bubble-user: var(--message-bg-dark);
+  --bubble-bot: #2e2e2e;
+  --input-bg: #303030;
+  --input-text: #e9e9e9;
+  --header-bg: #0a4d28;
+  --header-text: var(--white);
+}
+
+/* ============================================================================
+   2. GLOBAL RESET & BASE STYLES
+============================================================================ */
+
+*,
+html {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+  list-style: none;
+}
+
+body {
+  margin: 0;
+  background: var(--bg, #f3f5f3);
+  color: var(--text-color, #555555);
+  font-family: Arial, sans-serif;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+}
+
+/* ============================================================================
+   3. CHAT CONTAINER & LAYOUT
+============================================================================ */
+
+.chat-container {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--chat-bg);
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+}
+
+/* ============================================================================
+   4. HEADER & PROFILE
+============================================================================ */
+
+.chat-header {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  background: linear-gradient(45deg, #00b3b3dd, var(--primary));
+  color: var(--header-text, var(--white));
+  border-radius: 0 0 16px 16px;
+  transition: background-color 0.3s ease;
+}
+
+.profile {
+  display: flex;
+  justify-self: start;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+}
+
+.profile .name {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.profile .user-status {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ============================================================================
+   5. AVATARS
+============================================================================ */
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+  border-radius: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar.user,
+.avatar.bot {
+  width: 36px;
+  height: 36px;
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================================================
+   6. MESSAGE AREA
+============================================================================ */
+
+.chat-messages {
+  flex: 1;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-self: end;
+  gap: 14px;
+  overflow-y: auto;
+  transition: background-color 0.3s ease;
+}
+
+/* ============================================================================
+   7. MESSAGE STYLES
+============================================================================ */
+
+.message-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.message-wrapper.user {
+  justify-content: flex-end;
+}
+
+.message-wrapper.bot {
+  justify-content: flex-start;
+}
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 80%;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  max-width: 80%;
+  padding: 8px;
+  position: relative;
+  border: 2px solid transparent;
+}
+
+.message p {
+  margin: 0;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: var(--bubble-user, var(--message-bg-light));
+  color: var(--white);
+  border-radius: 18px 0 12px 12px;
+  transition: background-color 0.3s ease;
+}
+
+.message.bot {
+  align-self: flex-start;
+  background: var(--bubble-bot, #f0f0f0);
+  color: var(--text-color, #555555);
+  border-radius: 0 18px 12px 12px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.message .time {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.status,
+.message-status {
+  margin-top: 4px;
+  font-size: 0.7rem;
+  opacity: 0.7;
+  text-align: right;
+  color: var(--text-color);
+}
+
+/* ============================================================================
+   8. ANIMATIONS
+============================================================================ */
+
+.bubble-in {
+  animation: popIn 500ms cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+
+.message.user.bubble-in {
+  transform-origin: right top;
+}
+
+.message.bot.bubble-in {
+  transform-origin: left top;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  55% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+
+  80% {
+    transform: scale(0.98);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ============================================================================
+   9. TYPING INDICATOR
+============================================================================ */
+
+.typing-container {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 10px;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  background: rgb(97, 97, 97);
+  border-radius: 50%;
+  opacity: 0.6;
+  transform: translateY(0);
+  animation: typingBounce 1s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+@keyframes typingBounce {
+  0% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+
+  60% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+}
+
+/* ============================================================================
+   10. INPUT AREA & SEND BUTTON
+============================================================================ */
+
+.input-container {
+  padding: 0 20px 20px 28px;
+}
+
+.chat-input-area {
+  padding: 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 50px;
+  border: 1px solid transparent;
+  background: var(--input-bg, #f0f0f0);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.chat-input-area:focus-within {
+  border: 1px solid var(--primary);
+  transition: all 0.2s ease;
+}
+
+.chat-input-area input {
+  flex: 1;
+  padding: 14px;
+  font-size: 1rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--input-text, #555555);
+  transition: color 0.3s ease;
+}
+
+.chat-input-area button {
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 100%;
+}
+
+.chat-input-area button.active {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.chat-input-area button.disabled {
+  background: var(--secondary);
+  color: var(--white);
+  cursor: default;
+  pointer-events: none;
+}
+
+.chat-input-area button:hover:not(.disabled) {
+  background-color: var(--btn-hover-bg);
+  scale: 1.05;
+  transition: all 0.2s ease;
+}
+
+/* ============================================================================
+   11. THEME TOGGLE SWITCH
+============================================================================ */
+
+.theme-toggle-input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 44px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.3s ease;
+  outline: none;
+}
+
+.theme-toggle-input::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: left 0.3s ease;
+}
+
+.theme-toggle-input:checked {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.theme-toggle-input:checked::after {
+  left: 22px;
+}
+
+
+/* ============================================================================
+   13. SCROLLBAR STYLING
+============================================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--input-bg);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a5a5a5;
+}
+
+/* ============================================================================
+   14. RESPONSIVE DESIGN
+============================================================================ */
+
+@media (min-width: 1024px) {
+  .chat-container {
+    max-width: 900px;
+    height: 100dvh;
+  }
+}
+
+@media (max-width: 600px) {
+  .chat-messages {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .message {
+    max-width: 100%;
+    padding: 10px 14px;
+  }
+
+  .chat-input-area {
+    padding: 10px;
+    gap: 8px;
+  }
+}
